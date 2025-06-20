@@ -17,3 +17,6 @@
     → Commits to branch via Git CLI or GitHub API
              ↓
 7. [Create Pull Request]
+
+
+**The goal here is that the project itself should not be dependent on github. It should be possible to integrate the tool into the pipeline and everything else except parsing some information is handling from the tool.**
