@@ -1,55 +1,62 @@
-### Ticket Title:
+Of course. Here is a super simple ticket for a basic Pong game.
 
-**Build a Local-Only Tetris Game in the Browser**
+Ticket: Create a Simple Browser-Based Pong POC
 
----
+Goal:
+Create a minimal, one-player Pong game that runs in a web browser using basic HTML, CSS, and JavaScript. The focus is on core functionality only.
 
-### Description:
+Requirements
+Game Area: A rectangular play area should be displayed on the page.
 
-Develop a browser-based Tetris game using only client-side technologies. The game must run locally without requiring a web server—users should be able to launch the game by opening `index.html` directly in a modern browser.
+Paddles:
 
-The app should replicate core Tetris gameplay, including falling blocks, rotation, line clearing, and score tracking. The interface must be intuitive and playable with standard keyboard controls.
+Create one paddle on the left side for the player.
 
----
+Create another paddle on the right side controlled by the computer (AI). The AI can be very simple: it just tries to follow the ball's height.
 
-### Goals:
+Ball: A square or circle that moves continuously across the game area.
 
-* Run fully offline — accessible via the `file://` protocol.
-* Built using **only** HTML, CSS, and vanilla JavaScript.
-* Fully functional Tetris mechanics:
+Controls: The player must be able to move their paddle up and down (e.g., with arrow keys or the mouse).
 
-  * Falling Tetrominoes (all 7 types)
-  * Movement and rotation (keyboard controls)
-  * Line detection and clearing
-  * Score tracking and display
-  * Game over handling
-* Responsive layout suitable for desktop browsers.
-* Minimal UI with a visible score, next-piece preview, and restart/start button.
+Core Logic:
 
----
+The ball should bounce off the top and bottom walls.
 
-### Restrictions:
+The ball should bounce off both paddles.
 
-* No external libraries or frameworks (e.g., no React, jQuery, etc.).
-* No build tools or package managers (pure static files).
-* No server dependencies or APIs.
+If the ball goes past the player's paddle, the AI gets a point.
 
----
+If the ball goes past the AI's paddle, the player gets a point.
 
-### 🧪 Optional Enhancements (if time permits):
+After a point is scored, the ball should reset to the center.
 
-* Hold-piece functionality
-* Increasing difficulty/speed over time
-* Pause/resume button
-* Simple sound effects (toggleable)
-* Dark/light theme toggle
+Acceptance Criteria
+Given I open the HTML file in a browser,
 
----
+When the page loads,
 
-### ✅ Acceptance Criteria:
+Then I see the game area, two paddles, a ball, and a score of 0-0.
 
-* Game launches by opening `index.html` with no setup.
-* Basic Tetris gameplay is functional and bug-free.
-* Game resets correctly and updates score properly.
-* Code is modular, readable, and commented where appropriate.
-* Works on latest versions of Chrome, Firefox, and Edge.
+Given the game is running,
+
+When I press the up/down arrow keys,
+
+Then my paddle on the left moves up/down accordingly.
+
+Given the ball is moving towards a paddle,
+
+When it hits the paddle,
+
+Then the ball bounces off and moves in the opposite horizontal direction.
+
+Given the ball moves past the right paddle,
+
+When it leaves the screen,
+
+Then the player's score increases by one and the ball resets.
+
+Given the ball moves past the left paddle,
+
+When it leaves the screen,
+
+Then the computer's score increases by one and the ball resets.
