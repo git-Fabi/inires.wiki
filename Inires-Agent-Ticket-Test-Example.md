@@ -1,5 +1,3 @@
-Of course. Here is a super simple ticket for a basic Pong game.
-
 Ticket: Create a Simple Browser-Based Pong POC
 
 Goal:
